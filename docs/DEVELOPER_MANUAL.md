@@ -14,7 +14,7 @@ The browser only talks to our own `/api` routes. The Express server then talks t
 | `public/js/home.js` | Code for the home page |
 | `public/js/stats.js` | Code for the stats page: filters, table, chart, saved views and the ladder |
 | `scripts/pull-stats.js` | Script that pulls match data from Riot and puts it in Supabase |
-| `supabase/schema.sql` | The table setup and security policies |
+| `supabase/schema.sql` | The table setup and security policies , EDIT: forgot to add, lists out as augments but are items, flaw on my part (originally intended project to be augments viewer)|
 | `test/` | The automated tests |
 | `vercel.json` | Tells Vercel how to run the project |
 
