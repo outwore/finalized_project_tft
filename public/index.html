@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TFT Item Delta Analyzer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/home.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">TFT Item Delta Analyzer</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/stats.html">Stats</a>
+      <a href="/about.html">About</a>
+      <a href="/help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>What items should you choose?</h1>
+      <p>
+        Welcome to the TFT Item Delta Analyzer. This application compares how each item places against the average finish,
+        so you can see which items are worth picking in the current patch.
+      </p>
+      <div class="button-row">
+        <a class="button" href="/stats.html">Show me the numbers!</a>
+        <a class="button secondary" href="/help.html">Keywords and Definitions</a>
+      </div>
+    </section>
+
+    <h2>Winning Items</h2>
+    <p class="muted small" id="patchLabel">Loading…</p>
+    <div class="cards" id="best" aria-live="polite"></div>
+
+    <h2>Losing Items</h2>
+    <div class="cards" id="worst"></div>
+  </main>
+
+  <footer>TFT Item Delta Analyzer</footer>
+</body>
+</html>

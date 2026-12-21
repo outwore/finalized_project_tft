@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/dist/tippy.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tippy.js@6" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/stats.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">TFT Item Delta Analyzer</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/stats.html" aria-current="page">Stats</a>
+      <a href="/about.html">About</a>
+      <a href="/help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Item Statistics</h1>
+
+    <div class="filters">
+      <div class="field">
+        <label for="patch">Patch</label>
+        <select id="patch"></select>
+      </div>
+      <div class="field">
+        <label for="rank">Rank</label>
+        <select id="rank"></select>
+      </div>
+      <div class="field">
+        <label for="region">Region</label>
+        <select id="region"></select>
+      </div>
+      <span class="sample-size" id="sampleSize">Sample Size: –</span>
+      <button class="hint" type="button" aria-label="What is sample size?"
+        data-tip="Sample size is how many games the numbers are based on. Fewer games means less reliable averages.">?</button>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="tableTitle">
+        <div class="panel-head">
+          <h2 id="tableTitle">Top Items</h2>
+          <button class="hint" type="button" aria-label="What is this table?"
+            data-tip="Items sorted from best to worst average placement. Select a row for more detail.">?</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="num">Average Placement</th>
+              <th class="num">Δ Delta</th>
+            </tr>
+          </thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+        <p class="detail" id="detail" aria-live="polite">Loading…</p>
+      </section>
+
+      <section class="panel" aria-labelledby="chartTitle">
+        <div class="panel-head">
+          <h2 id="chartTitle">Item Performance</h2>
+          <button class="hint" type="button" aria-label="What is delta?"
+            data-tip="Delta is an item's average placement minus 4.50, the average finish in an 8-player game. Negative is better.">?</button>
+        </div>
+        <div class="chart-box" id="chartBox">
+          <canvas id="deltaChart" aria-label="Bar chart of delta for each item" role="img"></canvas>
+        </div>
+        <p class="legend">
+          <span><span class="swatch good"></span>Places better than average ▲</span>
+          <span><span class="swatch bad"></span>Places worse than average ▼</span>
+        </p>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="savedTitle">
+        <div class="panel-head">
+          <h2 id="savedTitle">Saved Views</h2>
+          <button class="hint" type="button" aria-label="What are saved views?"
+            data-tip="Saves the patch, rank and region you are looking at so it appears in this list.">?</button>
+        </div>
+        <div class="save-row">
+          <input type="text" id="note" maxlength="200" placeholder="Note (optional)" aria-label="Note for this view">
+          <button class="button" type="button" id="saveButton">Save this view</button>
+        </div>
+        <p class="status" id="saveStatus" aria-live="polite"></p>
+        <ul class="plain-list" id="savedList"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="ladderTitle">
+        <div class="panel-head">
+          <h2 id="ladderTitle">Live Top 10</h2>
+          <button class="hint" type="button" aria-label="What is the ladder?"
+            data-tip="The current top of the ranked ladder for the selected region, pulled live from the Riot Games API.">?</button>
+        </div>
+        <p class="status muted" id="ladderStatus" aria-live="polite"></p>
+        <table>
+          <thead>
+            <tr>
+              <th class="num">Place</th>
+              <th class="num">LP</th>
+              <th class="num">W-L</th>
+              <th class="num">Winrate</th>
+            </tr>
+          </thead>
+          <tbody id="ladderBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <p class="sample-note">Item statistics come from a sample of recent ranked games, so small differences might not be meaningful.</p>
+  </main>
+
+  <footer>TFT Item Delta Analyzer</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">TFT Item Delta Analyzer</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/stats.html">Stats</a>
+      <a href="/about.html" aria-current="page">About</a>
+      <a href="/help.html">Help</a>
+    </nav>
+  </header>
+
+  <main class="prose">
+    <h1>About the site!</h1>
+
+    <h2>THE PROBLEM</h2>
+    <p>
+      Teamfight Tactics (TFT) is a competitive auto-battler from Riot Games. Every game, players build
+      items and put them on their champions, and those choices can decide the whole match. Choosing well is
+      hard, and most new players rely on a guessing game or on whatever a streamer happened to pick.
+    </p>
+    <p>
+      The TFT Item Delta Analyzer shows how each item really performs, using average placement and a simple
+      measure called delta, so players can make better decisions in the current patch.
+    </p>
+
+    <h2>WHO?</h2>
+    <p>
+      The main audience is ranked players who are trying to climb. Players in normal queues and people who
+      watch TFT content and want to understand the game better can use it too.
+    </p>
+
+    <h2>WHERE?</h2>
+    <p>
+      Item statistics are stored in a Supabase database. The live ladder comes from the Riot Games API,
+      and item icons come from Riot's Data Dragon. The project is built with Node.js and Express on the
+      back end, plain JavaScript on the front end, Chart.js for the charts and Tippy.js for the tooltips,
+      and it is deployed on Vercel.
+    </p>
+    <p>
+      The item statistics are calculated from a sample of recent ranked games played by Masters+ players, collected through the Riot Games API.
+      An item counts for a player if it was equipped on any of their champions at the end of the game. Because the sample is limited, small
+      differences between items might not be too meaningful.
+    </p>
+
+    <h2>Disclaimer</h2>
+    <p>
+      The TFT Item Delta Analyzer is a student project and is not endorsed by or affiliated with Riot Games.
+      Teamfight Tactics and Riot Games are trademarks of Riot Games, Inc.
+    </p>
+  </main>
+
+  <footer>TFT Item Delta Analyzer</footer>
+</body>
+</html>

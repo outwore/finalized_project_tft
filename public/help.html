@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/dist/tippy.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tippy.js@6" defer></script>
+  <script src="/js/common.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">TFT Item Delta Analyzer</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/stats.html">Stats</a>
+      <a href="/about.html">About</a>
+      <a href="/help.html" aria-current="page">Help</a>
+    </nav>
+  </header>
+
+  <main class="prose">
+    <h1>Help</h1>
+    <p>
+      Hover over or focus any
+      <button class="hint" type="button" aria-label="Example hint" data-tip="Question marks like this one appear next to each part of the Stats page.">?</button>
+      on the Stats page for a short explanation. The terms below are used throughout the site.
+    </p>
+
+    <dl>
+      <dt>Item</dt>
+      <dd>Equipment a player builds and gives to their champions during a TFT game.</dd>
+
+      <dt>Average placement</dt>
+      <dd>The average finishing position of players who had the item. TFT has 8 players, so 1 is first and 8 is last. Lower is better.</dd>
+
+      <dt>Delta (Δ)</dt>
+      <dd>
+        An item's average placement minus 4.50, which is the average finish of an 8-player game.
+        A delta of -0.40 means players with the item finish 0.40 places better than average (green ▲).
+        A delta of +0.62 means they finish 0.62 places worse (red ▼).
+      </dd>
+
+      <dt>Pick rate</dt>
+      <dd>The share of player-games in which the item was used. A high pick rate means it is popular, not necessarily strong.</dd>
+
+      <dt>Sample size</dt>
+      <dd>How many games the statistics are based on. Smaller samples are less reliable.</dd>
+
+      <dt>Rank and region</dt>
+      <dd>Rank is the skill bracket of the players in the sample (for example Diamond+), and region is the server they play on (for example NA).</dd>
+
+      <dt>Saved views</dt>
+      <dd>Use "Save this view" on the Stats page to record the patch, rank and region you are looking at, with an optional note.</dd>
+    </dl>
+  </main>
+
+  <footer>TFT Item Delta Analyzer</footer>
+</body>
+</html>
